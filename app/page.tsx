@@ -8,7 +8,7 @@ import {
 
 const email = "pulok189@gmail.com";
 
-const whatsapp = "8801XXXXXXXXX";
+const whatsapp = "8801868123249";
 
 const workPhotos = [
   "/images/work-1.jpg",
@@ -488,7 +488,7 @@ export default function Home() {
 
         <div className="footer-bottom">
           <span>
-            © 2026 Pulok. All rights reserved.
+            © 2026 JIhad AI Tech limited. All rights reserved.
           </span>
 
           <a href="#home">
