@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -20,22 +19,22 @@ const workPhotos = [
 
 const reviews = [
   {
-    name: "Sample Client 01",
-    handle: "@client_feedback_01",
-    initials: "C1",
-    text: "Communication was clear throughout the campaign, and the strategy was explained in a way that was easy to understand.",
+    name: "jakeechowdhury 🇩🇪",
+    handle: "@jakeechowdhury",
+    initials: "JC",
+    text: "His work is amazing. My Sales have increased since he managed my account. well done. Highly recommended.",
   },
   {
-    name: "Sample Client 02",
-    handle: "@client_feedback_02",
-    initials: "C2",
-    text: "The planning process felt organized, with a clear focus on the campaign goals and target audience.",
+    name: "danielhouston09 🇬🇧",
+    handle: "@danielhouston09",
+    initials: "DH",
+    text: "Kollol Chandra provided excellent service by helping me find relevant, SEO-friendly hashtags for my Facebook posts. my businesses grow her tricks. Well done",
   },
   {
-    name: "Sample Client 03",
-    handle: "@client_feedback_03",
-    initials: "C3",
-    text: "I appreciated the attention to detail and the regular discussion about ways to improve the campaign.",
+    name: "efootballpes930 🇨🇦",
+    handle: "@efootballpes930",
+    initials: "EP",
+    text: "His work speaks for itself-since he took over managing my page, sales have noticeably increased. Beyond that, his Facebook post designs are on another lavel- clean, strategic, and visually striking. Every piece Feels international, and the overall branding has become far more professional and engaging.",
   },
 ];
 
@@ -96,17 +95,43 @@ export default function Home() {
         <div className="intro">
           <div className="line-heading">
             <span />
+
             <h1>
               Kolpok Chandra <em>Pulok</em>
             </h1>
+
             <span />
           </div>
 
           <p className="profession">
             Professional Digital Marketer
             <br />
-            And Ads Campaign Experts
+            Ads Campaign Expert &amp; AI Expert
           </p>
+
+          {/* Professional Description */}
+          <div className="description">
+            <p>
+              I specialize in creating and managing strategic, targeted
+              advertising campaigns on Facebook, Instagram, and other
+              digital platforms. I am also an AI Expert, skilled in using
+              AI-powered tools and technologies to create smart marketing
+              strategies, improve productivity, and deliver better results.
+            </p>
+
+            <p>
+              My goal is to reach the right audience, increase brand
+              awareness, generate quality leads, and drive more sales for
+              your business. Through strategic audience targeting, budget
+              optimization, AI-powered solutions, and continuous campaign
+              monitoring, I help businesses achieve better advertising
+              performance and maximize their return on investment (ROI).
+            </p>
+
+            <p className="description-thanks">
+              Thank You!
+            </p>
+          </div>
         </div>
 
         {/* Statistics */}
@@ -143,8 +168,13 @@ export default function Home() {
             />
           </span>
 
-          <span className="email-address">{email}</span>
-          <span className="email-arrow">→</span>
+          <span className="email-address">
+            {email}
+          </span>
+
+          <span className="email-arrow">
+            →
+          </span>
         </a>
 
         {/* Social Links */}
@@ -164,6 +194,7 @@ export default function Home() {
                 color="#ffffff"
               />
             </span>
+
             <span>Instagram</span>
           </a>
 
@@ -179,23 +210,31 @@ export default function Home() {
                 color="#ffffff"
               />
             </span>
+
             <span>Facebook</span>
           </a>
 
-          <a href={`mailto:${email}`} aria-label="Gmail">
+          <a
+            href={`mailto:${email}`}
+            aria-label="Gmail"
+          >
             <span className="gmail-icon">
               <SocialIcon
                 path={siGmail.path}
                 color="#EA4335"
               />
             </span>
+
             <span>Gmail</span>
           </a>
         </nav>
       </section>
 
       {/* Work Image Ticker */}
-      <section className="work-section" id="work">
+      <section
+        className="work-section"
+        id="work"
+      >
         <p className="section-subtitle">
           A glimpse of my digital marketing work
         </p>
@@ -226,15 +265,20 @@ export default function Home() {
       </section>
 
       {/* Client Feedback */}
-      <section className="reviews-section" id="reviews">
+      <section
+        className="reviews-section"
+        id="reviews"
+      >
         <div className="section-heading">
           <span />
+
           <h2>Client Feedback</h2>
+
           <span />
         </div>
 
         <p className="review-disclaimer">
-          Sample feedback layout — replace with verified client reviews.
+          What clients say about my work and services.
         </p>
 
         <div className="reviews-list">
@@ -255,22 +299,38 @@ export default function Home() {
                 </div>
 
                 <div className="review-user">
-                  <strong>{review.name}</strong>
-                  <span>{review.handle}</span>
+                  <strong>
+                    {review.name}
+                  </strong>
+
+                  <span>
+                    {review.handle}
+                  </span>
                 </div>
 
-                <span className="review-quote" aria-hidden="true">
+                <span
+                  className="review-quote"
+                  aria-hidden="true"
+                >
                   “
                 </span>
               </div>
 
-              <p className="review-text">{review.text}</p>
+              <p className="review-text">
+                {review.text}
+              </p>
 
               <div className="review-bottom">
-                <span className="review-stars" aria-label="Sample rating">
+                <span
+                  className="review-stars"
+                  aria-label="5 star rating"
+                >
                   ★★★★★
                 </span>
-                <span className="sample-label">Sample</span>
+
+                <span className="verified-label">
+                  Client Review
+                </span>
               </div>
             </article>
           ))}
@@ -279,27 +339,43 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="site-footer">
-        <a className="footer-brand" href="#home">
+        <a
+          className="footer-brand"
+          href="#home"
+        >
           PULOK<span>.</span>
         </a>
 
         <p className="footer-tagline">
-          Digital Marketing & Ads Campaigns
+          Digital Marketing, Ads Campaigns &amp; AI Solutions
         </p>
 
-        <nav className="footer-links" aria-label="Footer navigation">
-          <a href="#home">Home</a>
-          <a href="#work">My Work</a>
-          <a href="#reviews">Feedback</a>
-          <a href={`mailto:${email}`}>Contact</a>
+        <nav
+          className="footer-links"
+          aria-label="Footer navigation"
+        >
+          <a href="#home">
+            Home
+          </a>
+
+          <a href="#work">
+            My Work
+          </a>
+
+          <a href="#reviews">
+            Feedback
+          </a>
+
+          <a href={`mailto:${email}`}>
+            Contact
+          </a>
         </nav>
 
         <div className="footer-divider" />
 
-      
-          <p className="copyright">
-           © 2026 Jihad | Software Developer
-          </p>
+        <p className="copyright">
+          © 2026 Jihad | Software Developer
+        </p>
       </footer>
     </main>
   );

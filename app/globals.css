@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
@@ -35,11 +34,18 @@ a {
   min-height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(15, 66, 151, 0.13), transparent 45%),
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(15, 66, 151, 0.13),
+      transparent 45%
+    ),
     #050b17;
 }
 
-/* Header */
+/* =========================
+   Header
+========================= */
+
 .topbar {
   width: 100%;
   min-height: 100px;
@@ -89,7 +95,10 @@ a {
   font-size: 15px;
 }
 
-/* Profile */
+/* =========================
+   Profile / Hero
+========================= */
+
 .hero {
   width: min(calc(100% - 40px), 850px);
   margin: 0 auto;
@@ -159,7 +168,38 @@ a {
   font-weight: 500;
 }
 
-/* Statistics */
+/* =========================
+   Professional Description
+========================= */
+
+.description {
+  width: min(100%, 760px);
+  margin: 30px auto 0;
+  text-align: center;
+}
+
+.description p {
+  margin: 0 0 18px;
+  color: #b7c9e8;
+  font-size: 15px;
+  line-height: 1.85;
+  font-weight: 400;
+}
+
+.description p:last-child {
+  margin-bottom: 0;
+}
+
+.description-thanks {
+  color: #438eff !important;
+  font-weight: 700 !important;
+  margin-top: 22px !important;
+}
+
+/* =========================
+   Statistics
+========================= */
+
 .stats {
   width: 100%;
   display: grid;
@@ -194,7 +234,10 @@ a {
   white-space: nowrap;
 }
 
-/* Email */
+/* =========================
+   Email
+========================= */
+
 .email-link {
   width: 100%;
   min-height: 94px;
@@ -237,7 +280,10 @@ a {
   font-size: 30px;
 }
 
-/* Social links */
+/* =========================
+   Social Links
+========================= */
+
 .social-links {
   width: 100%;
   display: grid;
@@ -252,7 +298,9 @@ a {
   gap: 12px;
   color: var(--muted);
   font-size: 16px;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
 .social-links a + a {
@@ -306,7 +354,10 @@ a {
   height: 42px;
 }
 
-/* Work section */
+/* =========================
+   Work Section
+========================= */
+
 .work-section {
   width: 100%;
   margin: 0 auto;
@@ -325,44 +376,46 @@ a {
   -webkit-user-select: none;
 }
 
-/* Seamless, continuous image ticker */
 .work-ticker {
   width: 100%;
   overflow: hidden;
   position: relative;
   margin-top: 24px;
+  padding: 8px 0;
 }
 
 .work-ticker-track {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   width: max-content;
-  gap: 0;
-  animation: workTickerRight 32s linear infinite;
+  gap: 12px;
+  animation: workTickerRight 40s linear infinite;
   will-change: transform;
 }
 
 .ticker-photo {
-  flex: 0 0 280px;
-  width: 280px;
-  height: 210px;
+  flex: 0 0 420px;
+  width: 420px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   margin: 0;
   padding: 0;
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background: #0b1425;
+  background: transparent;
 }
 
 .ticker-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  border: 0;
+  border-radius: 0;
 }
 
-/* No captions or separate photo cards */
 .ticker-photo figcaption {
   display: none;
 }
@@ -377,7 +430,10 @@ a {
   }
 }
 
-/* Reviews */
+/* =========================
+   Reviews
+========================= */
+
 .reviews-section {
   width: min(calc(100% - 40px), 1000px);
   margin: 0 auto;
@@ -444,15 +500,27 @@ a {
   color: #fff;
   font-size: 13px;
   font-weight: 700;
-  background: linear-gradient(135deg, #225db9, #17284a);
+  background: linear-gradient(
+    135deg,
+    #225db9,
+    #17284a
+  );
 }
 
 .avatar-2 {
-  background: linear-gradient(135deg, #6550a7, #293c75);
+  background: linear-gradient(
+    135deg,
+    #6550a7,
+    #293c75
+  );
 }
 
 .avatar-3 {
-  background: linear-gradient(135deg, #147b88, #1d355a);
+  background: linear-gradient(
+    135deg,
+    #147b88,
+    #1d355a
+  );
 }
 
 .review-user {
@@ -500,7 +568,7 @@ a {
   letter-spacing: 2px;
 }
 
-.sample-label {
+.verified-label {
   color: #91a5c4;
   font-size: 10px;
   text-transform: uppercase;
@@ -519,7 +587,10 @@ a {
   }
 }
 
-/* Footer */
+/* =========================
+   Footer
+========================= */
+
 .site-footer {
   padding: 35px 20px 22px;
   border-top: 1px solid var(--line);
@@ -577,7 +648,10 @@ a {
   letter-spacing: 0.3px;
 }
 
-/* Mobile */
+/* =========================
+   Mobile
+========================= */
+
 @media (max-width: 600px) {
   .topbar {
     min-height: 82px;
@@ -633,6 +707,21 @@ a {
     margin-top: 19px;
     font-size: 15px;
     line-height: 1.8;
+  }
+
+  /* Mobile Description */
+  .description {
+    margin-top: 23px;
+  }
+
+  .description p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+
+  .description-thanks {
+    margin-top: 18px !important;
   }
 
   .stats {
@@ -704,7 +793,7 @@ a {
     height: 36px;
   }
 
-  /* Mobile image size */
+  /* Mobile Work */
   .work-section {
     padding-top: 35px;
     padding-bottom: 20px;
@@ -721,16 +810,16 @@ a {
   }
 
   .work-ticker-track {
-    animation-duration: 25s;
+    gap: 8px;
+    animation-duration: 32s;
   }
 
   .ticker-photo {
-    flex-basis: 190px;
-    width: 190px;
-    height: 143px;
+    flex-basis: 300px;
+    width: 300px;
   }
 
-  /* Mobile reviews */
+  /* Mobile Reviews */
   .reviews-section {
     width: calc(100% - 38px);
     padding-top: 45px;
@@ -768,7 +857,7 @@ a {
     font-size: 13px;
   }
 
-  /* Mobile footer */
+  /* Mobile Footer */
   .site-footer {
     padding: 30px 18px 20px;
   }
@@ -786,7 +875,26 @@ a {
   }
 }
 
-/* Reduced motion accessibility */
+/* =========================
+   Laptop
+========================= */
+
+@media (min-width: 601px) {
+  .ticker-photo {
+    flex-basis: 420px;
+    width: 420px;
+  }
+
+  .work-ticker-track {
+    gap: 12px;
+    animation-duration: 40s;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -805,88 +913,5 @@ a {
   *::before,
   *::after {
     transition-duration: 0s !important;
-  }
-}
-
-
-
-/* Fix: show complete portfolio images without cropping */
-.work-ticker {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  margin-top: 24px;
-  padding: 8px 0;
-}
-
-.work-ticker-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  gap: 12px;
-  animation: workTickerRight 40s linear infinite;
-  will-change: transform;
-}
-
-.ticker-photo {
-  flex: 0 0 420px;
-  width: 420px;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.ticker-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border: 0;
-  border-radius: 0;
-}
-
-.ticker-photo figcaption {
-  display: none;
-}
-
-@keyframes workTickerRight {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-/* Laptop */
-@media (min-width: 601px) {
-  .ticker-photo {
-    flex-basis: 420px;
-    width: 420px;
-  }
-
-  .work-ticker-track {
-    gap: 12px;
-    animation-duration: 40s;
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .ticker-photo {
-    flex-basis: 300px;
-    width: 300px;
-  }
-
-  .work-ticker-track {
-    gap: 8px;
-    animation-duration: 32s;
   }
 }
