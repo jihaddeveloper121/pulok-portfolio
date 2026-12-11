@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   siInstagram,
   siFacebook,
@@ -16,6 +16,18 @@ const whatsappMessage =
 
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   whatsappMessage
+)}`;
+
+const instagramLink =
+  "https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr";
+
+const facebookLink =
+  "https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr";
+
+const emailLink = `mailto:${email}?subject=${encodeURIComponent(
+  "Digital Marketing Inquiry"
+)}&body=${encodeURIComponent(
+  "Hello Pulok,\n\nI would like to discuss your digital marketing services.\n\n"
 )}`;
 
 const workPhotos = [
@@ -100,11 +112,122 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
+function SwipeSocialLink({
+  href,
+  label,
+  icon,
+  iconClassName,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+  iconClassName: string;
+}) {
+  const startX = useRef(0);
+  const currentX = useRef(0);
+  const isDragging = useRef(false);
+  const [offset, setOffset] = useState(0);
+
+  const handlePointerDown = (
+    event: React.PointerEvent<HTMLAnchorElement>
+  ) => {
+    startX.current = event.clientX;
+    currentX.current = event.clientX;
+    isDragging.current = false;
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (
+    event: React.PointerEvent<HTMLAnchorElement>
+  ) => {
+    currentX.current = event.clientX;
+
+    const distance = currentX.current - startX.current;
+
+    if (Math.abs(distance) > 8) {
+      isDragging.current = true;
+
+      const limitedDistance = Math.max(
+        -90,
+        Math.min(90, distance)
+      );
+
+      setOffset(limitedDistance);
+    }
+  };
+
+  const handlePointerUp = (
+    event: React.PointerEvent<HTMLAnchorElement>
+  ) => {
+    const distance = currentX.current - startX.current;
+
+    if (Math.abs(distance) > 65) {
+      event.preventDefault();
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
+
+    setOffset(0);
+
+    window.setTimeout(() => {
+      isDragging.current = false;
+    }, 50);
+  };
+
+  const handleClick = (
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    if (isDragging.current) {
+      event.preventDefault();
+    }
+  };
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="swipe-social-card"
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        setOffset(0);
+        isDragging.current = false;
+      }}
+      onClick={handleClick}
+      style={{
+        transform: `translateX(${offset}px)`,
+      }}
+      aria-label={`Connect through ${label}`}
+    >
+      <span className={`swipe-social-logo ${iconClassName}`}>
+        {icon}
+      </span>
+
+      <span className="swipe-social-info">
+        <strong>{label}</strong>
+        <span>Swipe to connect</span>
+      </span>
+
+      <span className="swipe-social-arrow">
+        →
+      </span>
+    </a>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedResult, setSelectedResult] = useState<number | null>(
+    null
+  );
+
+  const resultTouchStartX = useRef(0);
+  const resultTouchEndX = useRef(0);
 
   useEffect(() => {
-    if (!menuOpen) {
+    if (!menuOpen && selectedResult === null) {
       document.body.style.overflow = "";
       return;
     }
@@ -113,7 +236,32 @@ export default function Home() {
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        if (selectedResult !== null) {
+          setSelectedResult(null);
+        } else {
+          setMenuOpen(false);
+        }
+      }
+
+      if (selectedResult !== null) {
+        if (event.key === "ArrowRight") {
+          setSelectedResult(
+            (current) =>
+              current === null
+                ? 0
+                : (current + 1) % resultPhotos.length
+          );
+        }
+
+        if (event.key === "ArrowLeft") {
+          setSelectedResult(
+            (current) =>
+              current === null
+                ? resultPhotos.length - 1
+                : (current - 1 + resultPhotos.length) %
+                  resultPhotos.length
+          );
+        }
       }
     };
 
@@ -123,15 +271,71 @@ export default function Home() {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [menuOpen]);
+  }, [menuOpen, selectedResult]);
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
 
+  const closeResultViewer = () => {
+    setSelectedResult(null);
+  };
+
+  const showPreviousResult = () => {
+    setSelectedResult((current) => {
+      if (current === null) {
+        return resultPhotos.length - 1;
+      }
+
+      return (
+        (current - 1 + resultPhotos.length) %
+        resultPhotos.length
+      );
+    });
+  };
+
+  const showNextResult = () => {
+    setSelectedResult((current) => {
+      if (current === null) {
+        return 0;
+      }
+
+      return (current + 1) % resultPhotos.length;
+    });
+  };
+
+  const handleResultTouchStart = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    resultTouchStartX.current = event.changedTouches[0].clientX;
+    resultTouchEndX.current = event.changedTouches[0].clientX;
+  };
+
+  const handleResultTouchMove = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    resultTouchEndX.current = event.changedTouches[0].clientX;
+  };
+
+  const handleResultTouchEnd = () => {
+    const distance =
+      resultTouchEndX.current - resultTouchStartX.current;
+
+    if (Math.abs(distance) < 50) {
+      return;
+    }
+
+    if (distance < 0) {
+      showNextResult();
+    } else {
+      showPreviousResult();
+    }
+  };
+
   return (
     <main className="portfolio">
       {/* Header */}
+
       <header className="topbar">
         <a
           className="brand"
@@ -166,6 +370,7 @@ export default function Home() {
       </header>
 
       {/* Menu */}
+
       <div
         className={`menu-overlay ${
           menuOpen ? "menu-overlay-visible" : ""
@@ -183,7 +388,7 @@ export default function Home() {
           <div className="menu-top">
             <div>
               <span className="menu-small-title">
-                Explore My Profile
+                Explore
               </span>
 
               <h2>Menu</h2>
@@ -205,27 +410,27 @@ export default function Home() {
           >
             <a href="#home" onClick={closeMenu}>
               <strong>Home</strong>
-              <span className="menu-arrow">→</span>
+              <span>→</span>
             </a>
 
             <a href="#work" onClick={closeMenu}>
               <strong>My Work</strong>
-              <span className="menu-arrow">→</span>
+              <span>→</span>
             </a>
 
             <a href="#results" onClick={closeMenu}>
               <strong>Results</strong>
-              <span className="menu-arrow">→</span>
+              <span>→</span>
             </a>
 
             <a href="#reviews" onClick={closeMenu}>
               <strong>Client Feedback</strong>
-              <span className="menu-arrow">→</span>
+              <span>→</span>
             </a>
 
             <a href="#contact" onClick={closeMenu}>
               <strong>Contact</strong>
-              <span className="menu-arrow">→</span>
+              <span>→</span>
             </a>
 
             <a
@@ -241,7 +446,7 @@ export default function Home() {
 
               <strong>Support</strong>
 
-              <span className="menu-arrow">→</span>
+              <span>→</span>
             </a>
           </nav>
 
@@ -252,7 +457,7 @@ export default function Home() {
 
             <div className="menu-social-grid">
               <a
-                href="https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr"
+                href={instagramLink}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -268,7 +473,7 @@ export default function Home() {
               </a>
 
               <a
-                href="https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr"
+                href={facebookLink}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
@@ -284,7 +489,7 @@ export default function Home() {
               </a>
 
               <a
-                href={`mailto:${email}`}
+                href={emailLink}
                 aria-label="Gmail"
               >
                 <span className="menu-gmail-icon">
@@ -302,6 +507,7 @@ export default function Home() {
       </div>
 
       {/* Main Profile */}
+
       <section className="hero" id="home">
         <div className="portrait">
           <img
@@ -356,6 +562,7 @@ export default function Home() {
         </div>
 
         {/* Statistics */}
+
         <div className="stats">
           <div className="stat">
             <strong>100+</strong>
@@ -374,14 +581,11 @@ export default function Home() {
         </div>
 
         {/* Email */}
+
         <a
           className="email-link"
           id="contact"
-          href={`mailto:${email}?subject=${encodeURIComponent(
-            "Digital Marketing Inquiry"
-          )}&body=${encodeURIComponent(
-            "Hello Pulok,\n\nI would like to discuss your digital marketing services.\n\n"
-          )}`}
+          href={emailLink}
         >
           <span className="email-icon">
             <SocialIcon
@@ -400,12 +604,13 @@ export default function Home() {
         </a>
 
         {/* Social Links */}
+
         <nav
           className="social-links"
           aria-label="Social media"
         >
           <a
-            href="https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr"
+            href={instagramLink}
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
@@ -421,7 +626,7 @@ export default function Home() {
           </a>
 
           <a
-            href="https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr"
+            href={facebookLink}
             target="_blank"
             rel="noreferrer"
             aria-label="Facebook"
@@ -437,7 +642,7 @@ export default function Home() {
           </a>
 
           <a
-            href={`mailto:${email}`}
+            href={emailLink}
             aria-label="Gmail"
           >
             <span className="gmail-icon">
@@ -453,6 +658,7 @@ export default function Home() {
       </section>
 
       {/* Work Image Ticker */}
+
       <section
         className="work-section"
         id="work"
@@ -487,61 +693,114 @@ export default function Home() {
       </section>
 
       {/* Results */}
+
       <section
         className="results-section"
         id="results"
       >
-        <div className="results-heading">
+        <div className="section-heading">
           <span />
 
-          <div>
-            <span className="results-eyebrow">
-              Performance Showcase
-            </span>
-
-            <h2>Results That Speak</h2>
-          </div>
+          <h2>Results</h2>
 
           <span />
         </div>
 
         <p className="results-description">
-          Selected campaign results and performance highlights
-          from my digital marketing work.
+          Selected campaign results and digital marketing
+          outcomes.
         </p>
 
-        <div className="results-showcase">
-          <div className="results-track">
-            {[...resultPhotos, ...resultPhotos].map(
-              (photo, index) => (
-                <article
-                  className={`result-card result-card-${(index % 5) + 1}`}
-                  key={`${photo}-${index}`}
-                >
-                  <div className="result-image-wrap">
-                    <img
-                      src={photo}
-                      alt={`Marketing result ${
-                        (index % resultPhotos.length) + 1
-                      }`}
-                      loading="lazy"
-                    />
+        <div className="results-grid">
+          {resultPhotos.map((photo, index) => (
+            <button
+              type="button"
+              className="result-card"
+              key={photo}
+              onClick={() => setSelectedResult(index)}
+              aria-label={`View result ${index + 1}`}
+            >
+              <img
+                src={photo}
+                alt={`Marketing result ${index + 1}`}
+                loading="lazy"
+              />
 
-                    <div className="result-overlay">
-                      <span>Campaign Result</span>
-                      <strong>
-                        Performance Highlight
-                      </strong>
-                    </div>
-                  </div>
-                </article>
-              )
-            )}
-          </div>
+              <span className="result-card-overlay">
+                View
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 
+      {/* Result Full Screen Viewer */}
+
+      {selectedResult !== null && (
+        <div
+          className="result-viewer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Result image viewer"
+          onClick={closeResultViewer}
+        >
+          <button
+            type="button"
+            className="result-viewer-close"
+            onClick={closeResultViewer}
+            aria-label="Close image viewer"
+          >
+            ×
+          </button>
+
+          <button
+            type="button"
+            className="result-viewer-prev"
+            onClick={(event) => {
+              event.stopPropagation();
+              showPreviousResult();
+            }}
+            aria-label="Previous image"
+          >
+            ‹
+          </button>
+
+          <div
+            className="result-viewer-image-wrap"
+            onClick={(event) => event.stopPropagation()}
+            onTouchStart={handleResultTouchStart}
+            onTouchMove={handleResultTouchMove}
+            onTouchEnd={handleResultTouchEnd}
+          >
+            <img
+              src={resultPhotos[selectedResult]}
+              alt={`Marketing result ${
+                selectedResult + 1
+              } full screen`}
+              className="result-viewer-image"
+            />
+          </div>
+
+          <button
+            type="button"
+            className="result-viewer-next"
+            onClick={(event) => {
+              event.stopPropagation();
+              showNextResult();
+            }}
+            aria-label="Next image"
+          >
+            ›
+          </button>
+
+          <span className="result-viewer-count">
+            {selectedResult + 1} / {resultPhotos.length}
+          </span>
+        </div>
+      )}
+
       {/* Client Feedback */}
+
       <section
         className="reviews-section"
         id="reviews"
@@ -615,6 +874,7 @@ export default function Home() {
       </section>
 
       {/* Let's Work Together */}
+
       <section className="work-together-section">
         <div className="work-together-content">
           <span className="work-together-label">
@@ -631,26 +891,61 @@ export default function Home() {
             better results.
           </p>
 
-          <a
-            className="whatsapp-cta"
-            href={whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="whatsapp-icon">
-              <WhatsAppIcon />
+          <div className="swipe-connect-area">
+            <span className="swipe-connect-title">
+              Choose a way to connect
             </span>
 
-            <span>Chat on WhatsApp</span>
+            <div className="swipe-connect-list">
+              <SwipeSocialLink
+                href={whatsappLink}
+                label="WhatsApp"
+                icon={<WhatsAppIcon />}
+                iconClassName="whatsapp-swipe"
+              />
 
-            <span className="cta-arrow">
-              →
-            </span>
-          </a>
+              <SwipeSocialLink
+                href={emailLink}
+                label="Gmail"
+                icon={
+                  <SocialIcon
+                    path={siGmail.path}
+                    color="#ffffff"
+                  />
+                }
+                iconClassName="gmail-swipe"
+              />
+
+              <SwipeSocialLink
+                href={instagramLink}
+                label="Instagram"
+                icon={
+                  <SocialIcon
+                    path={siInstagram.path}
+                    color="#ffffff"
+                  />
+                }
+                iconClassName="instagram-swipe"
+              />
+
+              <SwipeSocialLink
+                href={facebookLink}
+                label="Facebook"
+                icon={
+                  <SocialIcon
+                    path={siFacebook.path}
+                    color="#ffffff"
+                  />
+                }
+                iconClassName="facebook-swipe"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
+
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-profile">
@@ -721,7 +1016,7 @@ export default function Home() {
 
             <nav className="footer-social-links">
               <a
-                href="https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr"
+                href={instagramLink}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -736,7 +1031,7 @@ export default function Home() {
               </a>
 
               <a
-                href="https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr"
+                href={facebookLink}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -750,7 +1045,7 @@ export default function Home() {
                 Facebook
               </a>
 
-              <a href={`mailto:${email}`}>
+              <a href={emailLink}>
                 <span className="footer-social-icon gmail-footer-icon">
                   <SocialIcon
                     path={siGmail.path}
