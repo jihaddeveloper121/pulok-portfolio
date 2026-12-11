@@ -9,20 +9,14 @@ import {
 
 const email = "pulok189@gmail.com";
 
-const whatsapp = "8801868123249";
+const whatsappNumber = "8801868123249";
 
 const whatsappMessage =
   "Hello Pulok,\n\nI would like to discuss your digital marketing services.\n\n";
 
-const whatsappLink = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   whatsappMessage
 )}`;
-
-const instagramLink =
-  "https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr";
-
-const facebookLink =
-  "https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr";
 
 const workPhotos = [
   "/images/work-1.jpg",
@@ -31,6 +25,14 @@ const workPhotos = [
   "/images/work-4.jpg",
   "/images/work-5.jpg",
   "/images/work-6.jpg",
+];
+
+const resultPhotos = [
+  "/images/result-01.jpg",
+  "/images/result-02.jpg",
+  "/images/result-03.jpg",
+  "/images/result-04.jpg",
+  "/images/result-05.jpg",
 ];
 
 const reviews = [
@@ -163,7 +165,7 @@ export default function Home() {
         </button>
       </header>
 
-      {/* Menu Overlay + Sidebar */}
+      {/* Menu */}
       <div
         className={`menu-overlay ${
           menuOpen ? "menu-overlay-visible" : ""
@@ -171,7 +173,7 @@ export default function Home() {
         onClick={closeMenu}
         aria-hidden={!menuOpen}
       >
-        <aside
+        <div
           id="main-menu"
           className={`main-menu ${
             menuOpen ? "main-menu-visible" : ""
@@ -181,7 +183,7 @@ export default function Home() {
           <div className="menu-top">
             <div>
               <span className="menu-small-title">
-                Navigation
+                Explore My Profile
               </span>
 
               <h2>Menu</h2>
@@ -202,23 +204,28 @@ export default function Home() {
             aria-label="Main menu"
           >
             <a href="#home" onClick={closeMenu}>
-              <span>01</span>
               <strong>Home</strong>
+              <span className="menu-arrow">→</span>
             </a>
 
             <a href="#work" onClick={closeMenu}>
-              <span>02</span>
               <strong>My Work</strong>
+              <span className="menu-arrow">→</span>
+            </a>
+
+            <a href="#results" onClick={closeMenu}>
+              <strong>Results</strong>
+              <span className="menu-arrow">→</span>
             </a>
 
             <a href="#reviews" onClick={closeMenu}>
-              <span>03</span>
               <strong>Client Feedback</strong>
+              <span className="menu-arrow">→</span>
             </a>
 
             <a href="#contact" onClick={closeMenu}>
-              <span>04</span>
               <strong>Contact</strong>
+              <span className="menu-arrow">→</span>
             </a>
 
             <a
@@ -233,21 +240,22 @@ export default function Home() {
               </span>
 
               <strong>Support</strong>
+
+              <span className="menu-arrow">→</span>
             </a>
           </nav>
 
           <div className="menu-socials">
             <span className="menu-social-title">
-              Connect
+              Stay Connected
             </span>
 
             <div className="menu-social-grid">
               <a
-                href={instagramLink}
+                href="https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                onClick={closeMenu}
               >
                 <span className="menu-instagram-icon">
                   <SocialIcon
@@ -260,11 +268,10 @@ export default function Home() {
               </a>
 
               <a
-                href={facebookLink}
+                href="https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                onClick={closeMenu}
               >
                 <span className="menu-facebook-icon">
                   <SocialIcon
@@ -279,7 +286,6 @@ export default function Home() {
               <a
                 href={`mailto:${email}`}
                 aria-label="Gmail"
-                onClick={closeMenu}
               >
                 <span className="menu-gmail-icon">
                   <SocialIcon
@@ -292,11 +298,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-
-          <div className="menu-footer-note">
-            <span>Available for professional projects</span>
-          </div>
-        </aside>
+        </div>
       </div>
 
       {/* Main Profile */}
@@ -326,7 +328,6 @@ export default function Home() {
             Ads Campaign Expert &amp; AI Expert
           </p>
 
-          {/* Professional Description */}
           <div className="description">
             <p>
               I specialize in creating and managing strategic,
@@ -404,7 +405,7 @@ export default function Home() {
           aria-label="Social media"
         >
           <a
-            href={instagramLink}
+            href="https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr"
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
@@ -420,7 +421,7 @@ export default function Home() {
           </a>
 
           <a
-            href={facebookLink}
+            href="https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr"
             target="_blank"
             rel="noreferrer"
             aria-label="Facebook"
@@ -456,14 +457,6 @@ export default function Home() {
         className="work-section"
         id="work"
       >
-        <div className="section-heading">
-          <span />
-
-          <h2>My Work</h2>
-
-          <span />
-        </div>
-
         <p className="section-subtitle">
           A glimpse of my digital marketing work
         </p>
@@ -487,6 +480,61 @@ export default function Home() {
                     loading="lazy"
                   />
                 </div>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Results */}
+      <section
+        className="results-section"
+        id="results"
+      >
+        <div className="results-heading">
+          <span />
+
+          <div>
+            <span className="results-eyebrow">
+              Performance Showcase
+            </span>
+
+            <h2>Results That Speak</h2>
+          </div>
+
+          <span />
+        </div>
+
+        <p className="results-description">
+          Selected campaign results and performance highlights
+          from my digital marketing work.
+        </p>
+
+        <div className="results-showcase">
+          <div className="results-track">
+            {[...resultPhotos, ...resultPhotos].map(
+              (photo, index) => (
+                <article
+                  className={`result-card result-card-${(index % 5) + 1}`}
+                  key={`${photo}-${index}`}
+                >
+                  <div className="result-image-wrap">
+                    <img
+                      src={photo}
+                      alt={`Marketing result ${
+                        (index % resultPhotos.length) + 1
+                      }`}
+                      loading="lazy"
+                    />
+
+                    <div className="result-overlay">
+                      <span>Campaign Result</span>
+                      <strong>
+                        Performance Highlight
+                      </strong>
+                    </div>
+                  </div>
+                </article>
               )
             )}
           </div>
@@ -652,6 +700,10 @@ export default function Home() {
                 My Work
               </a>
 
+              <a href="#results">
+                Results
+              </a>
+
               <a href="#reviews">
                 Feedback
               </a>
@@ -667,12 +719,9 @@ export default function Home() {
               Connect
             </span>
 
-            <nav
-              className="footer-social-links"
-              aria-label="Social media links"
-            >
+            <nav className="footer-social-links">
               <a
-                href={instagramLink}
+                href="https://www.instagram.com/mr.pulok_ch_.27?vrfl=bWZ0OTRuengwdHk5&utm_source=qr"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -687,7 +736,7 @@ export default function Home() {
               </a>
 
               <a
-                href={facebookLink}
+                href="https://www.facebook.com/share/1bYWMZCb7K/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -731,7 +780,7 @@ export default function Home() {
 
         <div className="footer-bottom">
           <p className="copyright">
-            © 2026 Jihad AI Tech limited | Software Developer
+            © 2026 Jihad | Software Developer
           </p>
 
           <p className="footer-location">
